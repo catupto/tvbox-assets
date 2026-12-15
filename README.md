@@ -11,5 +11,5 @@
 公开源地址：
 
 ```text
-https://raw.githubusercontent.com/catupto/tvbox-assets/main/TVBox_1.0.4_cat_rbotv.js
+https://raw.githubusercontent.com/catupto/tvbox-assets/v1.0.4/TVBox_1.0.4_cat_rbotv.js
 ```
