@@ -115,19 +115,26 @@ async function post(path, fields) {
     for (var k in fields) if (Object.prototype.hasOwnProperty.call(fields, k)) data[k] = fields[k];
     data['sign'] = md5hex(SIGN_KEY + ts);
     data['timestamp'] = ts;
-    // 使用 body 直发表单，兼容 TVBoxOS/EasyTV 的 req 契约；不再依赖宿主把 data 对象二次转换。
+    // 按原始 Python 源的契约发送 multipart/form-data。为避免不同宿主对 data 对象的
+    // 二次转换不一致，这里直接构造 body，并显式传入带 boundary 的 Content-Type。
+    var boundary = '----TVBoxOSFormBoundary' + Math.random().toString(16).slice(2) + Date.now().toString(16);
     var parts = [];
     for (var key in data) if (Object.prototype.hasOwnProperty.call(data, key)) {
-      parts.push(encodeURIComponent(key) + '=' + encodeURIComponent(String(data[key] == null ? '' : data[key])));
+      var safeKey = String(key).replace(/"/g, '%22').replace(/[\r\n]/g, '');
+      parts.push('--' + boundary + '\r\n');
+      parts.push('Content-Disposition: form-data; name="' + safeKey + '"\r\n\r\n');
+      parts.push(String(data[key] == null ? '' : data[key]));
+      parts.push('\r\n');
     }
+    parts.push('--' + boundary + '--\r\n');
     var r = await req(HOST + path, {
       method: 'post',
       headers: {
         'User-Agent': UA,
         'Accept-Language': 'zh-CN,zh;q=0.8',
-        'Content-Type': 'application/x-www-form-urlencoded'
+        'Content-Type': 'multipart/form-data; boundary=' + boundary
       },
-      body: parts.join('&'),
+      body: parts.join(''),
       timeout: 20000
     });
     if (!r || !r.content) {
