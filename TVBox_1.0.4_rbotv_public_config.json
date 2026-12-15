@@ -1,0 +1,24 @@
+{
+  "spider": "",
+  "wallpaper": "",
+  "sites": [
+    {
+      "key": "rbotv_public_v104",
+      "name": "热播APP(公开源v1.0.4)",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/catupto/tvbox-assets/main/TVBox_1.0.4_cat_rbotv.js",
+      "ext": "",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "playerType": -1,
+      "timeout": 25
+    }
+  ],
+  "parses": [],
+  "flags": [],
+  "hosts": [],
+  "lives": [],
+  "rules": []
+}
